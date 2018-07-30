@@ -30,4 +30,3 @@ You **can** combine them
       * Item 3b   
 
 http://github.com - automatic!
-[GitHub](http://github.com)
