@@ -11,3 +11,7 @@ The following platforms are currently supported:
 	2. Firmware 	
 ## Hardward cutomization
 ### jetson board
+
+If you want to embed images, this is how you do it:
+
+![Image of Yaktocat](https://octodex.github.com/images/yaktocat.png)
