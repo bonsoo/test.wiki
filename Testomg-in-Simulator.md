@@ -14,4 +14,6 @@ The following platforms are currently supported:
 
 If you want to embed images, this is how you do it:
 
-![Alt text](/home/kari/Pictures/1.png)
+![Alt text](https://d33v4339jhl8k0.cloudfront.net/docs/assets/545804d8e4b09c5ca72525ce/images/578e663f9033602936036c18/file-2Z5Rn6kqrV.png)
+
+https://octodex.github.com/images/yaktocat.png)
