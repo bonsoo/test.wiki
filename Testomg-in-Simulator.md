@@ -14,4 +14,4 @@ The following platforms are currently supported:
 
 If you want to embed images, this is how you do it:
 
-![Image of Yaktocat](/home/kari/Pictures/1.png/yaktocat.png)
+![Image of Yaktocat](/home/kari/Pictures/1.png)
