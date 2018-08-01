@@ -9,3 +9,5 @@ The following platforms are currently supported:
 	2. PX4
 2. Initial setup and test
 	2. Firmware 	
+## Hardward cutomization
+### jetson board
