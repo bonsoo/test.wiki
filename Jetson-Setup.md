@@ -3,11 +3,12 @@ There are two major steps that need to be performed to initialize your NVIDIA Je
 # Installing JetPack
 Download JetPack from the [NVIDIA website](https://developer.nvidia.com/embedded/jetpack) and run the install script. Some components like **VisionWorks Pack** and **Compile CUDA Samples** can be skipped in order to save space and speed up the installation:
 
-Figure JetPack ...
+![jetpack 3 2 components](https://user-images.githubusercontent.com/18326823/46932341-3949c400-d08a-11e8-8189-f88c5b11cfa4.png)
 
-After installing the JetPack, create a WiFi access point (AP) on Jetson using the Ubuntu Network Manager or nmcli utility. Here is an example of such network configuration where the WiFi network has been named my-jetson-wifi:
 
-Figure Editing Jetson AP ...
+After installing the JetPack, create a WiFi access point (AP) on Jetson using the Ubuntu Network Manager or `nmcli` utility. Here is an example of such network configuration where the WiFi network has been named `my-jetson-wifi`:
+
+![jetsonwifiap](https://user-images.githubusercontent.com/18326823/46932358-4ebeee00-d08a-11e8-8ccf-4a427bea2f2c.png)
 
 Make sure that your WiFi network is secure and uses a reasonable password.
 
@@ -22,4 +23,4 @@ Note: you may need to apply [this change](https://elinux.org/Jetson/TX1_WiFi_Acc
 There is currently a known issue with JetPack 3.1 and TX1 affecting UART port. Please refer to the [documentation](https://github.com/NVIDIA-Jetson/redtail/blob/master/tools/install/tx1-uart-patch/README.md) to get it fixed.
 
 # Installing project dependencies
-Our project has several dependencies like ROS, GStreamer and others that need to be installed before running the code. The jetson_ros_install.sh script located in ros/scripts will install all required dependencies. The script requires some input (very little) so make sure you are monitoring the console while the script is running. Once the script completes running, log out and log in back again to make sure all ROS environment variables are initialized.
+Our project has several dependencies like ROS, GStreamer and others that need to be installed before running the code. The `jetson_ros_install.sh` script located in ros/scripts will install all required dependencies. The script requires some input (very little) so make sure you are monitoring the console while the script is running. Once the script completes running, log out and log in back again to make sure all ROS environment variables are initialized.
