@@ -1,3 +1,3 @@
-#Installing JetPack
+# Installing JetPack
 
-#Installing project dependencies
+# Installing project dependencies
