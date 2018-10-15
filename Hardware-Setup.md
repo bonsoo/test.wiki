@@ -18,17 +18,22 @@ Use the pre-crimped wires that come with J-120 or order from [DigiKey](https://w
 
 This is the properly connected Pixhawk and J-120:
 
+![uarttotelem2](https://user-images.githubusercontent.com/18326823/46926330-40ada500-d06b-11e8-8041-652c0381d8dc.jpg)
+
 **Note**: if you wish to connect Jetson DevKit board and Pixhawk follow [these instructions](https://github.com/NVIDIA-Jetson/redtail/wiki/Dev-board-UART-and-Pixhawk-connection).
 
 **Jetson power wiring**
  
 The Iris+ drone has a [JST RCY](http://www.jst-mfg.com/product/pdf/eng/eRCY.pdf) connector which outputs 12V which is used to power the Jetson board. Use JST RCY on one end and the 4-pin Molex PicoBlade on another end. Here is an example of such wiring (note the wires' polarity):
 
+![jetsonpowercable](https://user-images.githubusercontent.com/18326823/46926382-88343100-d06b-11e8-82d4-0664d14754b5.jpg)
+
 **PX4FLOW**
 
 The drone should be able to fly in GPS-denied environments such as forests, tunnels, and inside of buildings. You can either use a visual SLAM system or external optical tracker for estimating drone's pose (see [PX4 tutorial](https://dev.px4.io/en/ros/external_position_estimation.html) ) or you can use a [PX4FLOW](https://pixhawk.org/modules/px4flow) optical flow based sensor.
 
-Figure PX4 FLOW
+![px4flow](https://user-images.githubusercontent.com/18326823/46926390-97b37a00-d06b-11e8-9e95-19bde94d3de9.jpg)
+
 
 The PX4FLOW sensor computes 2D optical flow, estimates distance to the ground, and fuses this data with IMU measurements to estimate the drone's velocity. The computed velocity is then fused in Pixhawk's Extended Kalman Filter to estimate the drone's position and orientation (see PX4FLOW tutorial). PX4FLOW measurements can also be fused with GPS position data to help with GPS stabilized flight. We currently use PX4FLOW with the LPE pose estimator in a PX4 1.4.4 stack. The PX4FLOW is mounted on the bottom of the 3D-printed frame mount with its Y axis pointing in the direction of drone's X axis (its sonar should be facing the front of the drone). For best accuracy, the PX4FLOW sensor should be mounted as close as possible to the drone's center of gravity. The sensor is connected via an I2C cable to the Iris+ switch board that connects to Pixhawk I2C port.
 
@@ -61,6 +66,10 @@ At this point you can open Plots in QGroundControl and plot any event that start
 ** Lidar Lite v3
 Our project uses the inexpensive and easy-to-use [LIDAR Lite v3](https://buy.garmin.com/en-US/US/p/557294)  sensor for altitude measurement. The PX4FLOW sensor module incorporates a sonar transceiver, but it's not very accurate and has several issues such as not working in low temperatures (<32F/0C). Most of the setup steps are already described in the [Pixhawk](https://docs.px4.io/en/flight_controller/pixhawk-2.html) and PX4 guides. LIDAR Lite v3 supports both I2C and PWM modes; refer to the [official documentation](https://support.garmin.com/support/manuals/manuals.htm?partNo=010-01722-00) for more details. We use LIDAR Lite in PWM mode as we were not able to make it work in I2C mode. Using PWM mode requires proper wiring and some very basic soldering as described in the Pixhawk guide. We use slightly modified wiring to power the Pixhawk servo (`AUX OUT`) rail from the I2C switch because, by default, [the servo rail is not powered](http://ardupilot.org/copter/docs/common-powering-the-pixhawk.html#common-powering-the-pixhawk-pixhawk-poweresc-wiring-overview). Here is the example of the wiring:
 
+Wires:
+
+![lidarwiring](https://user-images.githubusercontent.com/18326823/46926431-b285ee80-d06b-11e8-94cb-ac542cdefb19.jpg)
+
 The LIDAR Lite comes with a [6-pin JST GH](https://www.digikey.com/product-detail/en/jst-sales-america-inc/GHR-06V-S/455-1596-ND/807818) connector. The Green and blue wires are used only in I2C mode so they can be safely detached from the connector. Note that the Lidar Lite v3 comes with a connector that has 6 different colored wires, so it will look different from what is shown on the Pixhawk LIDAR setup page. Check the LIDAR Lite [documentation](https://support.garmin.com/support/manuals/manuals.htm?partNo=010-01722-00) for the wiring. Red(`+5V`), black(`GND`) and orange(`power enable`) must be connected to one [3-pin Futaba servo connector](https://www.servocity.com/servo-connector-types) (Hitec will work too), while the yellow wire must be connected to another servo connector (with pull-up resistor as shown in the Pixhawk documentation). The first servo connector must be connected to AUX OUT port 6 while the second should be connected to port 5. This is important as the LIDAR Lite won't work if connected to other ports. Use a [DF-13](https://www.digikey.com/product-detail/en/hirose-electric-co-ltd/DF13-4S-1.25C/H2181-ND/241750) connector to connect to the I2C switch board to provide power to the servo rail.
 
 Drone + Pixhawk connections : Figure
@@ -70,13 +79,13 @@ Drone + Pixhawk connections : Figure
 
 Our project uses [PX4 firmware v1.4.4](https://github.com/PX4/Firmware/releases/tag/v1.4.4). While other versions might work, we have not tested them and strongly recommend using the version that we have tried and proven to be working. To flash the firmware, [download](https://github.com/PX4/Firmware/releases/download/v1.4.4/Firmware.zip) Firmware.zip and unpack it. Next, connect the Pixhawk to your computer, run QGroundControl GCS, and flash the firmware with the `nuttx-px4fmu-v2-default.px4` file. Here is how QGroundControl should appear:
 
-Figure QGC ~
+![qgc_firmware](https://user-images.githubusercontent.com/18326823/46926447-c2053780-d06b-11e8-9790-2b3b8e9e48e3.png)
 
 ## Calibration and controls
 
 Follow the standard steps to calibrate the sensors, RC, and flight modes for the drone. While setting up the flight modes, assign two switches: one as as a "kill" switch, and one as a "offboard" switch. The kill switch is an important safety mechanism which allows the pilot to disconnect power from the motors at any time (usually in case of emergency). The offboard switch allows the pilot to explicitly control when the Pixhawk is controlled by an external source (in our case, the controller code running on the Jetson). The setup may look like this:
 
-Figure QGC Flighe mdoes~
+![qgc_flightmodes](https://user-images.githubusercontent.com/18326823/46926458-ccbfcc80-d06b-11e8-9c62-c0fa2b5216ab.png)
 
 ## Pixhawk parameters
 
