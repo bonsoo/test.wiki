@@ -13,10 +13,10 @@ Make sure that your WiFi network is secure and uses a reasonable password.
 
 Note: you may need to apply [this change](https://elinux.org/Jetson/TX1_WiFi_Access_Point) to enable SSID broadcast.
 
-## Jetson TX2 notes
+** Jetson TX2 notes **
  There is currently a known issue with Auvidea J-120 board and TX2 affecting USB devices. Please refer to the [documentation](https://github.com/NVIDIA-Jetson/redtail/blob/master/tools/install/j120-tx2-patch/README.md) to get it fixed.
 
-## Jetson TX1 notes
+** Jetson TX1 notes **
 There is currently a known issue with JetPack 3.1 and TX1 affecting UART port. Please refer to the [documentation](https://github.com/NVIDIA-Jetson/redtail/blob/master/tools/install/tx1-uart-patch/README.md) to get it fixed.
 
 # Installing project dependencies
