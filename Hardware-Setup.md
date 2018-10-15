@@ -1,20 +1,20 @@
 # Hardware customization
 ## Jetson Board
 
-The project uses Jetson TX2 (or TX1) module attached to an [Auvidea J-120 carrier board](https://auvidea.com/j120/). Other Jetson carrier boards should work too; please consult the [NVIDIA website](https://developer.nvidia.com/embedded/community/ecosystem) for additional information. We designed a special frame mount to attach the Auvidea J-120 carrier board and accompanying Jetson to the bottom of the Iris+ drone. This mount can be 3D printed on almost any consumer-grade 3D printer. We recommend "strong and flexible plastic" filament (can be ordered at Shapeways website). The STL file is available at tools/platforms/iris/iris_tgr_mount3.stl A 3D printed mount should look like this:
+The project uses Jetson TX2 (or TX1) module attached to an [Auvidea J-120 carrier board](https://auvidea.com/j120/). Other Jetson carrier boards should work too; please consult the [NVIDIA website](https://developer.nvidia.com/embedded/community/ecosystem) for additional information. We designed a special frame mount to attach the Auvidea J-120 carrier board and accompanying Jetson to the bottom of the Iris+ drone. This mount can be 3D printed on almost any consumer-grade 3D printer. We recommend "strong and flexible plastic" filament (can be ordered at Shapeways website). The STL file is available at `tools/platforms/iris/iris_tgr_mount3.stl` A 3D printed mount should look like this:
 
 **Jetson to Pixhawk wiring**
-The Pixhawk and Jetson carrier boards are connected using a cable that plugs into TELEM2 port on Pixhawk and UART0/2 on J-120 carrier board. Connectors:
-* The Pixhawk uses [6-pin Hirose DF13 connector[(https://www.digikey.com/product-detail/en/hirose-electric-co-ltd/DF13-6S-1.25C/H2183-ND/241753) for its TELEM2 port.
+The Pixhawk and Jetson carrier boards are connected using a cable that plugs into TELEM2 port on Pixhawk and `UART0/2` on J-120 carrier board. Connectors:
+* The Pixhawk uses [6-pin Hirose DF13 connector[(https://www.digikey.com/product-detail/en/hirose-electric-co-ltd/DF13-6S-1.25C/H2183-ND/241753) for its `TELEM2` port.
 * The J-120 uses a 6-pin Molex PicoBlade connector; use the parts that come with the J-120 or order from [DigiKey](https://www.digikey.com/product-detail/en/molex-llc/51021-0600/WM1724-ND/242846).
 
 Use the pre-crimped wires that come with J-120 or order from [DigiKey](https://www.digikey.com/products/en?keywords=H4BBT-10108) to make the following connections:
 
-* ground pin on TELEM2 to ground pin on UART 
-* TX pin on TELEM2 to RX pin UART 
-* RX pin on TELEM2 to TX pin on UART.
+* ground pin on `TELEM2` to ground pin on `UART` 
+* TX pin on `TELEM2` to RX pin `UART` 
+* RX pin on `TELEM2` to TX pin on `UART`.
 
-**Important**: on the J-120 rev.4 and later, UART2 RX/TX pins are 4 and 5, next to the GND pin. Pins 2 and 3 are UART0 which is a console - do NOT connect Pixhawk to UART0! Refer to the J-120 and Pixhawk documentation to make sure you understand the wiring.
+**Important**: on the J-120 rev.4 and later, `UART2` RX/TX pins are 4 and 5, next to the `GND` pin. Pins 2 and 3 are UART0 which is a console - do NOT connect Pixhawk to `UART0`! Refer to the J-120 and Pixhawk documentation to make sure you understand the wiring.
 
 This is the properly connected Pixhawk and J-120:
 
@@ -34,7 +34,7 @@ The PX4FLOW sensor computes 2D optical flow, estimates distance to the ground, a
 
 ** PX4FLOW Firmware
 
-Our project uses custom PX4FLOW firmware which provides better stability in low light environments like forests. This firmware also has a better (and faster) re-initialization in case of lost tracking. The firmware can be downloaded from its GitHub project at "[PX4FLOW exposure for indoors](https://github.com/PX4/Flow/pull/86)". We also replaced stock 16 mm PX4FLOW lens with a wider angle 6 mm lens with an IR filter. If you do this, you need to change a default focal length in the PX4FLOW firmware code and re-build it before PX4FLOW flashing. The PX4FLOW camera focal length is set in px4flow/src/modules/flow/settings.c file as:
+Our project uses custom PX4FLOW firmware which provides better stability in low light environments like forests. This firmware also has a better (and faster) re-initialization in case of lost tracking. The firmware can be downloaded from its GitHub project at "[PX4FLOW exposure for indoors](https://github.com/PX4/Flow/pull/86)". We also replaced stock 16 mm PX4FLOW lens with a wider angle 6 mm lens with an IR filter. If you do this, you need to change a default focal length in the PX4FLOW firmware code and re-build it before PX4FLOW flashing. The PX4FLOW camera focal length is set in `px4flow/src/modules/flow/settings.c` file as:
 
 > global_data.param[PARAM_FOCAL_LENGTH_MM] = 16.0f;
 
@@ -50,25 +50,25 @@ Make sure that optical flow sensor camera is focused properly. We recommend usin
 
 1. Connect the PX4FLOW sensor over micro USB to your PC   
 2. Open QGroundControl
-3. Go to parameters and find the parameter VIDEO_ONLY. Set it to 1 and save.
+3. Go to parameters and find the parameter `VIDEO_ONLY`. Set it to 1 and save.
 4. At this point QGroundControl should show a video stream from the sensor. You can use it to focus the PX4FLOW camera.
 5. Focus the camera (by rotating the focusing ring) at the expected working range (typically a distance of 1m). The image should not be blurry at that distance.
 6. Fix the ring after focusing (either with a screw or a turn ring).
-7. Set the parameter VIDEO_ONLY back to 0 and save.
+7. Set the parameter `VIDEO_ONLY` back to 0 and save.
 
-At this point you can open Plots in QGroundControl and plot any event that starts with FLOW_. You can see if it estimates reasonable XY optical flow and Z distance to the floor.
+At this point you can open Plots in QGroundControl and plot any event that starts with `FLOW_`. You can see if it estimates reasonable `XY` optical flow and `Z` distance to the floor.
 
 ** Lidar Lite v3
-Our project uses the inexpensive and easy-to-use [LIDAR Lite v3](https://buy.garmin.com/en-US/US/p/557294)  sensor for altitude measurement. The PX4FLOW sensor module incorporates a sonar transceiver, but it's not very accurate and has several issues such as not working in low temperatures (<32F/0C). Most of the setup steps are already described in the [Pixhawk](https://docs.px4.io/en/flight_controller/pixhawk-2.html) and PX4 guides. LIDAR Lite v3 supports both I2C and PWM modes; refer to the [official documentation](https://support.garmin.com/support/manuals/manuals.htm?partNo=010-01722-00) for more details. We use LIDAR Lite in PWM mode as we were not able to make it work in I2C mode. Using PWM mode requires proper wiring and some very basic soldering as described in the Pixhawk guide. We use slightly modified wiring to power the Pixhawk servo (AUX OUT) rail from the I2C switch because, by default, [the servo rail is not powered](http://ardupilot.org/copter/docs/common-powering-the-pixhawk.html#common-powering-the-pixhawk-pixhawk-poweresc-wiring-overview). Here is the example of the wiring:
+Our project uses the inexpensive and easy-to-use [LIDAR Lite v3](https://buy.garmin.com/en-US/US/p/557294)  sensor for altitude measurement. The PX4FLOW sensor module incorporates a sonar transceiver, but it's not very accurate and has several issues such as not working in low temperatures (<32F/0C). Most of the setup steps are already described in the [Pixhawk](https://docs.px4.io/en/flight_controller/pixhawk-2.html) and PX4 guides. LIDAR Lite v3 supports both I2C and PWM modes; refer to the [official documentation](https://support.garmin.com/support/manuals/manuals.htm?partNo=010-01722-00) for more details. We use LIDAR Lite in PWM mode as we were not able to make it work in I2C mode. Using PWM mode requires proper wiring and some very basic soldering as described in the Pixhawk guide. We use slightly modified wiring to power the Pixhawk servo (`AUX OUT`) rail from the I2C switch because, by default, [the servo rail is not powered](http://ardupilot.org/copter/docs/common-powering-the-pixhawk.html#common-powering-the-pixhawk-pixhawk-poweresc-wiring-overview). Here is the example of the wiring:
 
-The LIDAR Lite comes with a [6-pin JST GH](https://www.digikey.com/product-detail/en/jst-sales-america-inc/GHR-06V-S/455-1596-ND/807818) connector. The Green and blue wires are used only in I2C mode so they can be safely detached from the connector. Note that the Lidar Lite v3 comes with a connector that has 6 different colored wires, so it will look different from what is shown on the Pixhawk LIDAR setup page. Check the LIDAR Lite [documentation](https://support.garmin.com/support/manuals/manuals.htm?partNo=010-01722-00) for the wiring. Red(+5V), black(GND) and orange(power enable) must be connected to one [3-pin Futaba servo connector](https://www.servocity.com/servo-connector-types) (Hitec will work too), while the yellow wire must be connected to another servo connector (with pull-up resistor as shown in the Pixhawk documentation). The first servo connector must be connected to AUX OUT port 6 while the second should be connected to port 5. This is important as the LIDAR Lite won't work if connected to other ports. Use a [DF-13](https://www.digikey.com/product-detail/en/hirose-electric-co-ltd/DF13-4S-1.25C/H2181-ND/241750) connector to connect to the I2C switch board to provide power to the servo rail.
+The LIDAR Lite comes with a [6-pin JST GH](https://www.digikey.com/product-detail/en/jst-sales-america-inc/GHR-06V-S/455-1596-ND/807818) connector. The Green and blue wires are used only in I2C mode so they can be safely detached from the connector. Note that the Lidar Lite v3 comes with a connector that has 6 different colored wires, so it will look different from what is shown on the Pixhawk LIDAR setup page. Check the LIDAR Lite [documentation](https://support.garmin.com/support/manuals/manuals.htm?partNo=010-01722-00) for the wiring. Red(`+5V`), black(`GND`) and orange(`power enable`) must be connected to one [3-pin Futaba servo connector](https://www.servocity.com/servo-connector-types) (Hitec will work too), while the yellow wire must be connected to another servo connector (with pull-up resistor as shown in the Pixhawk documentation). The first servo connector must be connected to AUX OUT port 6 while the second should be connected to port 5. This is important as the LIDAR Lite won't work if connected to other ports. Use a [DF-13](https://www.digikey.com/product-detail/en/hirose-electric-co-ltd/DF13-4S-1.25C/H2181-ND/241750) connector to connect to the I2C switch board to provide power to the servo rail.
 
 Drone + Pixhawk connections : Figure
 
 # Initial setup and test
 ## Firmware
 
-Our project uses [PX4 firmware v1.4.4](https://github.com/PX4/Firmware/releases/tag/v1.4.4). While other versions might work, we have not tested them and strongly recommend using the version that we have tried and proven to be working. To flash the firmware, [download](https://github.com/PX4/Firmware/releases/download/v1.4.4/Firmware.zip) Firmware.zip and unpack it. Next, connect the Pixhawk to your computer, run QGroundControl GCS, and flash the firmware with the nuttx-px4fmu-v2-default.px4 file. Here is how QGroundControl should appear:
+Our project uses [PX4 firmware v1.4.4](https://github.com/PX4/Firmware/releases/tag/v1.4.4). While other versions might work, we have not tested them and strongly recommend using the version that we have tried and proven to be working. To flash the firmware, [download](https://github.com/PX4/Firmware/releases/download/v1.4.4/Firmware.zip) Firmware.zip and unpack it. Next, connect the Pixhawk to your computer, run QGroundControl GCS, and flash the firmware with the `nuttx-px4fmu-v2-default.px4` file. Here is how QGroundControl should appear:
 
 Figure QGC ~
 
@@ -80,40 +80,40 @@ Figure QGC Flighe mdoes~
 
 ## Pixhawk parameters
 
-There are several Pixhawk/PX4 parameters that need to be changed in order for all systems to work properly. These parameters can be set via QGroundControl (Setup -> Parameters tab) or loaded from the settings file located at tools/platforms/iris/px4settings.params. Note that this file contains only some of the redtail-related settings as some of the settings require Pixhawk to be rebooted to proceed to the next step.
+There are several Pixhawk/PX4 parameters that need to be changed in order for all systems to work properly. These parameters can be set via QGroundControl (`Setup -> Parameters` tab) or loaded from the settings file located at `tools/platforms/iris/px4settings.params`. Note that this file contains only some of the redtail-related settings as some of the settings require Pixhawk to be rebooted to proceed to the next step.
 
-**Important**:  to enable flights without GPS, disable GPS support by setting LPE_GPS_ON parameter to 0 and restart the Pixhawk.
+**Important**:  to enable flights without GPS, disable GPS support by setting `LPE_GPS_ON` parameter to 0 and restart the Pixhawk.
 
 **General**   
 
 Page | Parameter | Value
 ------------ | ------------- | -------------
-System | SYS_MC_EST_GROUP | local_position_estimator, attitude_estimator_q
+System | `SYS_MC_EST_GROUP` | local_position_estimator, attitude_estimator_q
 
-Reboot after changing SYS_MC_EST_GROUP parameter before following the next steps.
+Reboot after changing `SYS_MC_EST_GROUP` parameter before following the next steps.
 
 **Jetson connectivity**
 Change the following parameters to enable link between Jetson(MAVROS) and Pixhawk:
 
 Page | Parameter | Value
 ------------ | ------------- | -------------
-System | SYS_COMPANION | Companion Link(921600 baud, 8N1)
+System | `SYS_COMPANION` | Companion Link(921600 baud, 8N1)
 
 **PX4FLOW**
 
 Page | Parameter | Value
 ------------ | ------------- | -------------
-Local Position Estimator | LPE_LAT | 0
-Local Position Estimator | LPE_LON | 0
-Local Position Estimator | LPE_T_MAX_GRADE | 1%
-Mission | MIS_TAKEOFF_ALT | 1.5
-Multicopter Position Control | MPC_ALT_MODE | Terrain following
-Multicopter Position Control | MPC_XY_P | 0.5
-Multicopter Position Control | MPC_XY_VEL_MAX | 2
+Local Position Estimator | `LPE_LAT` | 0
+Local Position Estimator | `LPE_LON` | 0
+Local Position Estimator | `LPE_T_MAX_GRADE` | 1%
+Mission | `MIS_TAKEOFF_ALT` | 1.5
+Multicopter Position Control | `MPC_ALT_MODE` | Terrain following
+Multicopter Position Control | `MPC_XY_P` | 0.5
+Multicopter Position Control | `MPC_XY_VEL_MAX` | 2
 
 **Lidar Lite v3**
 
 Page | Parameter | Value
 ------------ | ------------- | -------------
-Sensor Enable | SENS_EN_LL40LS | Enabled
+Sensor Enable | `SENS_EN_LL40LS` | Enabled
 
